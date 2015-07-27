@@ -9,9 +9,6 @@ First, create a JavaScript file named `index.js`
  * <name>/<module> requires: "wooorm/retext": */
 var Retext = require('retext');
 
-/* Parse some natural language, and transform it into an object model: */
-var root = new Retext().parse('Getting started with Retext.');
-
 function countWords(node) {
     var counter = 0;
 
@@ -32,8 +29,11 @@ function countWords(node) {
     return counter;
 }
 
-/* Count all words inside root: */
-console.log(countWords(root)); /* 4 */
+/* Parse some natural language, and transform it into an object model: */
+var root = new Retext().parse('Getting started with Retext.', function (err, root) {
+  /* Count all words inside root: */
+  console.log(countWords(root)); /* 4 */
+});
 ```
 
 Then, run it using Node.js with:
